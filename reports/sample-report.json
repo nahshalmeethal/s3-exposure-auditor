@@ -1,0 +1,1284 @@
+{
+  "tool": "s3-exposure-auditor",
+  "version": "1.10.0",
+  "simulated": true,
+  "account_label": "SIMULATED learning account (no real AWS account)",
+  "score": 64,
+  "buckets_audited": 8,
+  "checks_run": 75,
+  "passed": 46,
+  "failed": 29,
+  "by_severity": {
+    "critical": {
+      "pass": 10,
+      "fail": 6
+    },
+    "high": {
+      "pass": 18,
+      "fail": 6
+    },
+    "medium": {
+      "pass": 14,
+      "fail": 13
+    },
+    "low": {
+      "pass": 4,
+      "fail": 4
+    }
+  },
+  "buckets_by_risk_tier": {
+    "critical": 4,
+    "high": 0,
+    "medium": 3,
+    "low": 1
+  },
+  "worst_buckets": [
+    {
+      "name": "sim-public-website-assets",
+      "score": 13,
+      "risk_tier": "critical"
+    },
+    {
+      "name": "sim-legacy-archive-2019",
+      "score": 31,
+      "risk_tier": "critical"
+    },
+    {
+      "name": "sim-dev-test-dumps",
+      "score": 33,
+      "risk_tier": "critical"
+    }
+  ],
+  "common_failures": [
+    {
+      "check_id": "S3-01",
+      "severity": "critical",
+      "title": "Block Public Access fully enabled",
+      "buckets_affected": 4,
+      "bucket_names": [
+        "sim-public-website-assets",
+        "sim-dev-test-dumps",
+        "sim-media-thumbnails",
+        "sim-legacy-archive-2019"
+      ]
+    },
+    {
+      "check_id": "S3-08",
+      "severity": "medium",
+      "title": "Server access logging enabled",
+      "buckets_affected": 4,
+      "bucket_names": [
+        "sim-public-website-assets",
+        "sim-dev-test-dumps",
+        "sim-finance-reports",
+        "sim-legacy-archive-2019"
+      ]
+    },
+    {
+      "check_id": "S3-10",
+      "severity": "low",
+      "title": "Lifecycle policy configured",
+      "buckets_affected": 4,
+      "bucket_names": [
+        "sim-public-website-assets",
+        "sim-dev-test-dumps",
+        "sim-legacy-archive-2019",
+        "sim-ml-training-data"
+      ]
+    },
+    {
+      "check_id": "S3-05",
+      "severity": "medium",
+      "title": "Encryption uses SSE-KMS (not only SSE-S3)",
+      "buckets_affected": 3,
+      "bucket_names": [
+        "sim-public-website-assets",
+        "sim-finance-reports",
+        "sim-media-thumbnails"
+      ]
+    },
+    {
+      "check_id": "S3-07",
+      "severity": "medium",
+      "title": "MFA Delete enabled (when versioning on)",
+      "buckets_affected": 3,
+      "bucket_names": [
+        "sim-app-backups-2026",
+        "sim-finance-reports",
+        "sim-legacy-archive-2019"
+      ]
+    },
+    {
+      "check_id": "S3-09",
+      "severity": "medium",
+      "title": "TLS-only bucket policy",
+      "buckets_affected": 3,
+      "bucket_names": [
+        "sim-public-website-assets",
+        "sim-dev-test-dumps",
+        "sim-legacy-archive-2019"
+      ]
+    },
+    {
+      "check_id": "S3-02",
+      "severity": "critical",
+      "title": "Bucket policy is not public",
+      "buckets_affected": 2,
+      "bucket_names": [
+        "sim-public-website-assets",
+        "sim-media-thumbnails"
+      ]
+    },
+    {
+      "check_id": "S3-03",
+      "severity": "high",
+      "title": "Bucket ACL grants no public access",
+      "buckets_affected": 2,
+      "bucket_names": [
+        "sim-public-website-assets",
+        "sim-legacy-archive-2019"
+      ]
+    },
+    {
+      "check_id": "S3-04",
+      "severity": "high",
+      "title": "Default encryption enabled",
+      "buckets_affected": 2,
+      "bucket_names": [
+        "sim-dev-test-dumps",
+        "sim-legacy-archive-2019"
+      ]
+    },
+    {
+      "check_id": "S3-06",
+      "severity": "high",
+      "title": "Versioning enabled",
+      "buckets_affected": 2,
+      "bucket_names": [
+        "sim-public-website-assets",
+        "sim-dev-test-dumps"
+      ]
+    }
+  ],
+  "buckets_by_region": [
+    {
+      "region": "eu-central-1",
+      "buckets": 1,
+      "average_score": 31,
+      "worst_bucket": "sim-legacy-archive-2019",
+      "worst_score": 31,
+      "failed_checks": 7,
+      "critical_buckets": 1
+    },
+    {
+      "region": "eu-west-1",
+      "buckets": 1,
+      "average_score": 33,
+      "worst_bucket": "sim-dev-test-dumps",
+      "worst_score": 33,
+      "failed_checks": 6,
+      "critical_buckets": 1
+    },
+    {
+      "region": "us-east-1",
+      "buckets": 2,
+      "average_score": 34,
+      "worst_bucket": "sim-public-website-assets",
+      "worst_score": 13,
+      "failed_checks": 11,
+      "critical_buckets": 2
+    },
+    {
+      "region": "ap-south-1",
+      "buckets": 3,
+      "average_score": 91,
+      "worst_bucket": "sim-finance-reports",
+      "worst_score": 80,
+      "failed_checks": 4,
+      "critical_buckets": 0
+    },
+    {
+      "region": "ap-southeast-2",
+      "buckets": 1,
+      "average_score": 97,
+      "worst_bucket": "sim-ml-training-data",
+      "worst_score": 97,
+      "failed_checks": 1,
+      "critical_buckets": 0
+    }
+  ],
+  "score_band_summary": [
+    {
+      "band": "90-100",
+      "min_score": 90,
+      "max_score": 100,
+      "count": 3,
+      "share_percent": 38,
+      "bucket_names": [
+        "sim-prod-customer-uploads",
+        "sim-ml-training-data",
+        "sim-app-backups-2026"
+      ]
+    },
+    {
+      "band": "75-89",
+      "min_score": 75,
+      "max_score": 89,
+      "count": 1,
+      "share_percent": 12,
+      "bucket_names": [
+        "sim-finance-reports"
+      ]
+    },
+    {
+      "band": "50-74",
+      "min_score": 50,
+      "max_score": 74,
+      "count": 1,
+      "share_percent": 12,
+      "bucket_names": [
+        "sim-media-thumbnails"
+      ]
+    },
+    {
+      "band": "0-49",
+      "min_score": 0,
+      "max_score": 49,
+      "count": 3,
+      "share_percent": 38,
+      "bucket_names": [
+        "sim-dev-test-dumps",
+        "sim-legacy-archive-2019",
+        "sim-public-website-assets"
+      ]
+    }
+  ],
+  "check_pass_rates": [
+    {
+      "check_id": "S3-07",
+      "severity": "medium",
+      "title": "MFA Delete enabled (when versioning on)",
+      "passed": 2,
+      "failed": 3,
+      "not_applicable": 3,
+      "applicable": 5,
+      "pass_rate_percent": 40
+    },
+    {
+      "check_id": "S3-01",
+      "severity": "critical",
+      "title": "Block Public Access fully enabled",
+      "passed": 4,
+      "failed": 4,
+      "not_applicable": 0,
+      "applicable": 8,
+      "pass_rate_percent": 50
+    },
+    {
+      "check_id": "S3-08",
+      "severity": "medium",
+      "title": "Server access logging enabled",
+      "passed": 4,
+      "failed": 4,
+      "not_applicable": 0,
+      "applicable": 8,
+      "pass_rate_percent": 50
+    },
+    {
+      "check_id": "S3-10",
+      "severity": "low",
+      "title": "Lifecycle policy configured",
+      "passed": 4,
+      "failed": 4,
+      "not_applicable": 0,
+      "applicable": 8,
+      "pass_rate_percent": 50
+    },
+    {
+      "check_id": "S3-05",
+      "severity": "medium",
+      "title": "Encryption uses SSE-KMS (not only SSE-S3)",
+      "passed": 3,
+      "failed": 3,
+      "not_applicable": 2,
+      "applicable": 6,
+      "pass_rate_percent": 50
+    },
+    {
+      "check_id": "S3-09",
+      "severity": "medium",
+      "title": "TLS-only bucket policy",
+      "passed": 5,
+      "failed": 3,
+      "not_applicable": 0,
+      "applicable": 8,
+      "pass_rate_percent": 62
+    },
+    {
+      "check_id": "S3-02",
+      "severity": "critical",
+      "title": "Bucket policy is not public",
+      "passed": 6,
+      "failed": 2,
+      "not_applicable": 0,
+      "applicable": 8,
+      "pass_rate_percent": 75
+    },
+    {
+      "check_id": "S3-03",
+      "severity": "high",
+      "title": "Bucket ACL grants no public access",
+      "passed": 6,
+      "failed": 2,
+      "not_applicable": 0,
+      "applicable": 8,
+      "pass_rate_percent": 75
+    },
+    {
+      "check_id": "S3-04",
+      "severity": "high",
+      "title": "Default encryption enabled",
+      "passed": 6,
+      "failed": 2,
+      "not_applicable": 0,
+      "applicable": 8,
+      "pass_rate_percent": 75
+    },
+    {
+      "check_id": "S3-06",
+      "severity": "high",
+      "title": "Versioning enabled",
+      "passed": 6,
+      "failed": 2,
+      "not_applicable": 0,
+      "applicable": 8,
+      "pass_rate_percent": 75
+    }
+  ],
+  "bucket_fix_priority": [
+    {
+      "name": "sim-public-website-assets",
+      "region": "us-east-1",
+      "score": 13,
+      "risk_tier": "critical",
+      "failed": 8,
+      "failed_weight": 48,
+      "highest_failed_severity": "critical",
+      "top_failed_check": "S3-01",
+      "top_failed_check_title": "Block Public Access fully enabled",
+      "share_percent": 30
+    },
+    {
+      "name": "sim-legacy-archive-2019",
+      "region": "eu-central-1",
+      "score": 31,
+      "risk_tier": "critical",
+      "failed": 7,
+      "failed_weight": 38,
+      "highest_failed_severity": "critical",
+      "top_failed_check": "S3-01",
+      "top_failed_check_title": "Block Public Access fully enabled",
+      "share_percent": 23
+    },
+    {
+      "name": "sim-dev-test-dumps",
+      "region": "eu-west-1",
+      "score": 33,
+      "risk_tier": "critical",
+      "failed": 6,
+      "failed_weight": 34,
+      "highest_failed_severity": "critical",
+      "top_failed_check": "S3-01",
+      "top_failed_check_title": "Block Public Access fully enabled",
+      "share_percent": 21
+    },
+    {
+      "name": "sim-media-thumbnails",
+      "region": "us-east-1",
+      "score": 56,
+      "risk_tier": "critical",
+      "failed": 3,
+      "failed_weight": 24,
+      "highest_failed_severity": "critical",
+      "top_failed_check": "S3-01",
+      "top_failed_check_title": "Block Public Access fully enabled",
+      "share_percent": 15
+    },
+    {
+      "name": "sim-finance-reports",
+      "region": "ap-south-1",
+      "score": 80,
+      "risk_tier": "medium",
+      "failed": 3,
+      "failed_weight": 12,
+      "highest_failed_severity": "medium",
+      "top_failed_check": "S3-05",
+      "top_failed_check_title": "Encryption uses SSE-KMS (not only SSE-S3)",
+      "share_percent": 7
+    },
+    {
+      "name": "sim-app-backups-2026",
+      "region": "ap-south-1",
+      "score": 93,
+      "risk_tier": "medium",
+      "failed": 1,
+      "failed_weight": 4,
+      "highest_failed_severity": "medium",
+      "top_failed_check": "S3-07",
+      "top_failed_check_title": "MFA Delete enabled (when versioning on)",
+      "share_percent": 2
+    },
+    {
+      "name": "sim-ml-training-data",
+      "region": "ap-southeast-2",
+      "score": 97,
+      "risk_tier": "medium",
+      "failed": 1,
+      "failed_weight": 2,
+      "highest_failed_severity": "low",
+      "top_failed_check": "S3-10",
+      "top_failed_check_title": "Lifecycle policy configured",
+      "share_percent": 1
+    }
+  ],
+  "failed_weight_by_severity": [
+    {
+      "severity": "critical",
+      "failed": 6,
+      "failed_weight": 60,
+      "buckets_affected": 4,
+      "share_percent": 37
+    },
+    {
+      "severity": "medium",
+      "failed": 13,
+      "failed_weight": 52,
+      "buckets_affected": 6,
+      "share_percent": 32
+    },
+    {
+      "severity": "high",
+      "failed": 6,
+      "failed_weight": 42,
+      "buckets_affected": 3,
+      "share_percent": 26
+    },
+    {
+      "severity": "low",
+      "failed": 4,
+      "failed_weight": 8,
+      "buckets_affected": 4,
+      "share_percent": 5
+    }
+  ],
+  "buckets": [
+    {
+      "name": "sim-prod-customer-uploads",
+      "region": "ap-south-1",
+      "score": 100,
+      "risk_tier": "low",
+      "passed": 10,
+      "failed": 0,
+      "not_applicable": 0,
+      "findings": [
+        {
+          "check_id": "S3-01",
+          "severity": "critical",
+          "title": "Block Public Access fully enabled",
+          "status": "pass",
+          "why_it_matters": "Without all four Block Public Access switches, one bad policy or ACL can expose every object to the internet.",
+          "remediation": "Enable all four: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets (bucket level, and account level too).",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-02",
+          "severity": "critical",
+          "title": "Bucket policy is not public",
+          "status": "pass",
+          "why_it_matters": "A policy granting Principal '*' lets anyone on the internet read (or write) objects \u2014 the classic S3 data-leak cause.",
+          "remediation": "Remove public principals; grant access to specific IAM roles/users, or use CloudFront with Origin Access Control for public websites.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-03",
+          "severity": "high",
+          "title": "Bucket ACL grants no public access",
+          "status": "pass",
+          "why_it_matters": "Legacy ACLs granting AllUsers/AuthenticatedUsers quietly make objects public even when the policy looks private.",
+          "remediation": "Disable ACLs (Bucket Owner Enforced) and remove AllUsers/AuthenticatedUsers grants.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-04",
+          "severity": "high",
+          "title": "Default encryption enabled",
+          "status": "pass",
+          "why_it_matters": "Unencrypted objects rely only on access control; a leaked snapshot or misconfigured share exposes plaintext.",
+          "remediation": "Enable default encryption (SSE-KMS preferred, SSE-S3 minimum) so every new object is encrypted at rest.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-05",
+          "severity": "medium",
+          "title": "Encryption uses SSE-KMS (not only SSE-S3)",
+          "status": "pass",
+          "why_it_matters": "SSE-KMS gives you key policies, rotation and CloudTrail key-use auditing; SSE-S3 gives none of that control.",
+          "remediation": "Switch default encryption to SSE-KMS with a customer-managed key for sensitive buckets.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-06",
+          "severity": "high",
+          "title": "Versioning enabled",
+          "status": "pass",
+          "why_it_matters": "Without versioning, an accidental delete or ransomware overwrite is permanent \u2014 there is no previous copy to restore.",
+          "remediation": "Enable bucket versioning, then add lifecycle rules to expire old versions so cost stays controlled.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-07",
+          "severity": "medium",
+          "title": "MFA Delete enabled (when versioning on)",
+          "status": "pass",
+          "why_it_matters": "Versioning alone does not stop an attacker with stolen keys deleting every version; MFA Delete adds a second factor.",
+          "remediation": "Enable MFA Delete (root user, CLI/API only) for buckets holding irreplaceable data.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-08",
+          "severity": "medium",
+          "title": "Server access logging enabled",
+          "status": "pass",
+          "why_it_matters": "Without access logs you cannot answer 'who downloaded this, and when?' after an incident.",
+          "remediation": "Enable S3 server access logging to a separate, locked-down log bucket (or CloudTrail data events).",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-09",
+          "severity": "medium",
+          "title": "TLS-only bucket policy",
+          "status": "pass",
+          "why_it_matters": "Without an aws:SecureTransport deny, credentials and data can travel over plain HTTP if a client asks for it.",
+          "remediation": "Add a Deny statement for aws:SecureTransport=false so only HTTPS requests succeed.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-10",
+          "severity": "low",
+          "title": "Lifecycle policy configured",
+          "status": "pass",
+          "why_it_matters": "No lifecycle rules means old versions and incomplete uploads pile up forever, quietly raising cost and exposure.",
+          "remediation": "Add lifecycle rules: expire non-current versions, abort incomplete multipart uploads, archive cold data.",
+          "example_fix": ""
+        }
+      ]
+    },
+    {
+      "name": "sim-app-backups-2026",
+      "region": "ap-south-1",
+      "score": 93,
+      "risk_tier": "medium",
+      "passed": 9,
+      "failed": 1,
+      "not_applicable": 0,
+      "findings": [
+        {
+          "check_id": "S3-01",
+          "severity": "critical",
+          "title": "Block Public Access fully enabled",
+          "status": "pass",
+          "why_it_matters": "Without all four Block Public Access switches, one bad policy or ACL can expose every object to the internet.",
+          "remediation": "Enable all four: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets (bucket level, and account level too).",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-02",
+          "severity": "critical",
+          "title": "Bucket policy is not public",
+          "status": "pass",
+          "why_it_matters": "A policy granting Principal '*' lets anyone on the internet read (or write) objects \u2014 the classic S3 data-leak cause.",
+          "remediation": "Remove public principals; grant access to specific IAM roles/users, or use CloudFront with Origin Access Control for public websites.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-03",
+          "severity": "high",
+          "title": "Bucket ACL grants no public access",
+          "status": "pass",
+          "why_it_matters": "Legacy ACLs granting AllUsers/AuthenticatedUsers quietly make objects public even when the policy looks private.",
+          "remediation": "Disable ACLs (Bucket Owner Enforced) and remove AllUsers/AuthenticatedUsers grants.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-04",
+          "severity": "high",
+          "title": "Default encryption enabled",
+          "status": "pass",
+          "why_it_matters": "Unencrypted objects rely only on access control; a leaked snapshot or misconfigured share exposes plaintext.",
+          "remediation": "Enable default encryption (SSE-KMS preferred, SSE-S3 minimum) so every new object is encrypted at rest.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-05",
+          "severity": "medium",
+          "title": "Encryption uses SSE-KMS (not only SSE-S3)",
+          "status": "pass",
+          "why_it_matters": "SSE-KMS gives you key policies, rotation and CloudTrail key-use auditing; SSE-S3 gives none of that control.",
+          "remediation": "Switch default encryption to SSE-KMS with a customer-managed key for sensitive buckets.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-06",
+          "severity": "high",
+          "title": "Versioning enabled",
+          "status": "pass",
+          "why_it_matters": "Without versioning, an accidental delete or ransomware overwrite is permanent \u2014 there is no previous copy to restore.",
+          "remediation": "Enable bucket versioning, then add lifecycle rules to expire old versions so cost stays controlled.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-07",
+          "severity": "medium",
+          "title": "MFA Delete enabled (when versioning on)",
+          "status": "fail",
+          "why_it_matters": "Versioning alone does not stop an attacker with stolen keys deleting every version; MFA Delete adds a second factor.",
+          "remediation": "Enable MFA Delete (root user, CLI/API only) for buckets holding irreplaceable data.",
+          "example_fix": "Root user only, CLI/API: aws s3api put-bucket-versioning --bucket sim-app-backups-2026 --versioning-configuration Status=Enabled,MFADelete=Enabled --mfa \"<mfa-serial> <code>\""
+        },
+        {
+          "check_id": "S3-08",
+          "severity": "medium",
+          "title": "Server access logging enabled",
+          "status": "pass",
+          "why_it_matters": "Without access logs you cannot answer 'who downloaded this, and when?' after an incident.",
+          "remediation": "Enable S3 server access logging to a separate, locked-down log bucket (or CloudTrail data events).",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-09",
+          "severity": "medium",
+          "title": "TLS-only bucket policy",
+          "status": "pass",
+          "why_it_matters": "Without an aws:SecureTransport deny, credentials and data can travel over plain HTTP if a client asks for it.",
+          "remediation": "Add a Deny statement for aws:SecureTransport=false so only HTTPS requests succeed.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-10",
+          "severity": "low",
+          "title": "Lifecycle policy configured",
+          "status": "pass",
+          "why_it_matters": "No lifecycle rules means old versions and incomplete uploads pile up forever, quietly raising cost and exposure.",
+          "remediation": "Add lifecycle rules: expire non-current versions, abort incomplete multipart uploads, archive cold data.",
+          "example_fix": ""
+        }
+      ]
+    },
+    {
+      "name": "sim-public-website-assets",
+      "region": "us-east-1",
+      "score": 13,
+      "risk_tier": "critical",
+      "passed": 1,
+      "failed": 8,
+      "not_applicable": 1,
+      "findings": [
+        {
+          "check_id": "S3-01",
+          "severity": "critical",
+          "title": "Block Public Access fully enabled",
+          "status": "fail",
+          "why_it_matters": "Without all four Block Public Access switches, one bad policy or ACL can expose every object to the internet.",
+          "remediation": "Enable all four: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets (bucket level, and account level too).",
+          "example_fix": "aws s3api put-public-access-block --bucket sim-public-website-assets --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+        },
+        {
+          "check_id": "S3-02",
+          "severity": "critical",
+          "title": "Bucket policy is not public",
+          "status": "fail",
+          "why_it_matters": "A policy granting Principal '*' lets anyone on the internet read (or write) objects \u2014 the classic S3 data-leak cause.",
+          "remediation": "Remove public principals; grant access to specific IAM roles/users, or use CloudFront with Origin Access Control for public websites.",
+          "example_fix": "Review the policy first (aws s3api get-bucket-policy --bucket sim-public-website-assets), remove any Principal \"*\" Allow, then re-apply the corrected policy with put-bucket-policy --policy file://<policy.json> (or delete-bucket-policy if no policy is needed)."
+        },
+        {
+          "check_id": "S3-03",
+          "severity": "high",
+          "title": "Bucket ACL grants no public access",
+          "status": "fail",
+          "why_it_matters": "Legacy ACLs granting AllUsers/AuthenticatedUsers quietly make objects public even when the policy looks private.",
+          "remediation": "Disable ACLs (Bucket Owner Enforced) and remove AllUsers/AuthenticatedUsers grants.",
+          "example_fix": "aws s3api put-bucket-ownership-controls --bucket sim-public-website-assets --ownership-controls Rules=[{ObjectOwnership=BucketOwnerEnforced}] # disables ACLs; then remove AllUsers/AuthenticatedUsers grants"
+        },
+        {
+          "check_id": "S3-04",
+          "severity": "high",
+          "title": "Default encryption enabled",
+          "status": "pass",
+          "why_it_matters": "Unencrypted objects rely only on access control; a leaked snapshot or misconfigured share exposes plaintext.",
+          "remediation": "Enable default encryption (SSE-KMS preferred, SSE-S3 minimum) so every new object is encrypted at rest.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-05",
+          "severity": "medium",
+          "title": "Encryption uses SSE-KMS (not only SSE-S3)",
+          "status": "fail",
+          "why_it_matters": "SSE-KMS gives you key policies, rotation and CloudTrail key-use auditing; SSE-S3 gives none of that control.",
+          "remediation": "Switch default encryption to SSE-KMS with a customer-managed key for sensitive buckets.",
+          "example_fix": "Console: sim-public-website-assets \u2192 Properties \u2192 Default encryption \u2192 AWS KMS key (customer-managed <kms-key-id>), so key use is audited in CloudTrail."
+        },
+        {
+          "check_id": "S3-06",
+          "severity": "high",
+          "title": "Versioning enabled",
+          "status": "fail",
+          "why_it_matters": "Without versioning, an accidental delete or ransomware overwrite is permanent \u2014 there is no previous copy to restore.",
+          "remediation": "Enable bucket versioning, then add lifecycle rules to expire old versions so cost stays controlled.",
+          "example_fix": "aws s3api put-bucket-versioning --bucket sim-public-website-assets --versioning-configuration Status=Enabled"
+        },
+        {
+          "check_id": "S3-07",
+          "severity": "medium",
+          "title": "MFA Delete enabled (when versioning on)",
+          "status": "na",
+          "why_it_matters": "Versioning alone does not stop an attacker with stolen keys deleting every version; MFA Delete adds a second factor.",
+          "remediation": "Enable MFA Delete (root user, CLI/API only) for buckets holding irreplaceable data.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-08",
+          "severity": "medium",
+          "title": "Server access logging enabled",
+          "status": "fail",
+          "why_it_matters": "Without access logs you cannot answer 'who downloaded this, and when?' after an incident.",
+          "remediation": "Enable S3 server access logging to a separate, locked-down log bucket (or CloudTrail data events).",
+          "example_fix": "aws s3api put-bucket-logging --bucket sim-public-website-assets --bucket-logging-status file://<logging.json>  # target: separate locked-down <log-bucket>"
+        },
+        {
+          "check_id": "S3-09",
+          "severity": "medium",
+          "title": "TLS-only bucket policy",
+          "status": "fail",
+          "why_it_matters": "Without an aws:SecureTransport deny, credentials and data can travel over plain HTTP if a client asks for it.",
+          "remediation": "Add a Deny statement for aws:SecureTransport=false so only HTTPS requests succeed.",
+          "example_fix": "Add a Deny statement with Condition Bool aws:SecureTransport=false to the bucket policy, then aws s3api put-bucket-policy --bucket sim-public-website-assets --policy file://<policy.json>"
+        },
+        {
+          "check_id": "S3-10",
+          "severity": "low",
+          "title": "Lifecycle policy configured",
+          "status": "fail",
+          "why_it_matters": "No lifecycle rules means old versions and incomplete uploads pile up forever, quietly raising cost and exposure.",
+          "remediation": "Add lifecycle rules: expire non-current versions, abort incomplete multipart uploads, archive cold data.",
+          "example_fix": "aws s3api put-bucket-lifecycle-configuration --bucket sim-public-website-assets --lifecycle-configuration file://<lifecycle.json> # expire non-current versions, abort incomplete uploads"
+        }
+      ]
+    },
+    {
+      "name": "sim-dev-test-dumps",
+      "region": "eu-west-1",
+      "score": 33,
+      "risk_tier": "critical",
+      "passed": 2,
+      "failed": 6,
+      "not_applicable": 2,
+      "findings": [
+        {
+          "check_id": "S3-01",
+          "severity": "critical",
+          "title": "Block Public Access fully enabled",
+          "status": "fail",
+          "why_it_matters": "Without all four Block Public Access switches, one bad policy or ACL can expose every object to the internet.",
+          "remediation": "Enable all four: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets (bucket level, and account level too).",
+          "example_fix": "aws s3api put-public-access-block --bucket sim-dev-test-dumps --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+        },
+        {
+          "check_id": "S3-02",
+          "severity": "critical",
+          "title": "Bucket policy is not public",
+          "status": "pass",
+          "why_it_matters": "A policy granting Principal '*' lets anyone on the internet read (or write) objects \u2014 the classic S3 data-leak cause.",
+          "remediation": "Remove public principals; grant access to specific IAM roles/users, or use CloudFront with Origin Access Control for public websites.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-03",
+          "severity": "high",
+          "title": "Bucket ACL grants no public access",
+          "status": "pass",
+          "why_it_matters": "Legacy ACLs granting AllUsers/AuthenticatedUsers quietly make objects public even when the policy looks private.",
+          "remediation": "Disable ACLs (Bucket Owner Enforced) and remove AllUsers/AuthenticatedUsers grants.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-04",
+          "severity": "high",
+          "title": "Default encryption enabled",
+          "status": "fail",
+          "why_it_matters": "Unencrypted objects rely only on access control; a leaked snapshot or misconfigured share exposes plaintext.",
+          "remediation": "Enable default encryption (SSE-KMS preferred, SSE-S3 minimum) so every new object is encrypted at rest.",
+          "example_fix": "Console: sim-dev-test-dumps \u2192 Properties \u2192 Default encryption \u2192 Enable (SSE-KMS), or aws s3api put-bucket-encryption --bucket sim-dev-test-dumps --server-side-encryption-configuration file://<encryption.json>"
+        },
+        {
+          "check_id": "S3-05",
+          "severity": "medium",
+          "title": "Encryption uses SSE-KMS (not only SSE-S3)",
+          "status": "na",
+          "why_it_matters": "SSE-KMS gives you key policies, rotation and CloudTrail key-use auditing; SSE-S3 gives none of that control.",
+          "remediation": "Switch default encryption to SSE-KMS with a customer-managed key for sensitive buckets.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-06",
+          "severity": "high",
+          "title": "Versioning enabled",
+          "status": "fail",
+          "why_it_matters": "Without versioning, an accidental delete or ransomware overwrite is permanent \u2014 there is no previous copy to restore.",
+          "remediation": "Enable bucket versioning, then add lifecycle rules to expire old versions so cost stays controlled.",
+          "example_fix": "aws s3api put-bucket-versioning --bucket sim-dev-test-dumps --versioning-configuration Status=Enabled"
+        },
+        {
+          "check_id": "S3-07",
+          "severity": "medium",
+          "title": "MFA Delete enabled (when versioning on)",
+          "status": "na",
+          "why_it_matters": "Versioning alone does not stop an attacker with stolen keys deleting every version; MFA Delete adds a second factor.",
+          "remediation": "Enable MFA Delete (root user, CLI/API only) for buckets holding irreplaceable data.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-08",
+          "severity": "medium",
+          "title": "Server access logging enabled",
+          "status": "fail",
+          "why_it_matters": "Without access logs you cannot answer 'who downloaded this, and when?' after an incident.",
+          "remediation": "Enable S3 server access logging to a separate, locked-down log bucket (or CloudTrail data events).",
+          "example_fix": "aws s3api put-bucket-logging --bucket sim-dev-test-dumps --bucket-logging-status file://<logging.json>  # target: separate locked-down <log-bucket>"
+        },
+        {
+          "check_id": "S3-09",
+          "severity": "medium",
+          "title": "TLS-only bucket policy",
+          "status": "fail",
+          "why_it_matters": "Without an aws:SecureTransport deny, credentials and data can travel over plain HTTP if a client asks for it.",
+          "remediation": "Add a Deny statement for aws:SecureTransport=false so only HTTPS requests succeed.",
+          "example_fix": "Add a Deny statement with Condition Bool aws:SecureTransport=false to the bucket policy, then aws s3api put-bucket-policy --bucket sim-dev-test-dumps --policy file://<policy.json>"
+        },
+        {
+          "check_id": "S3-10",
+          "severity": "low",
+          "title": "Lifecycle policy configured",
+          "status": "fail",
+          "why_it_matters": "No lifecycle rules means old versions and incomplete uploads pile up forever, quietly raising cost and exposure.",
+          "remediation": "Add lifecycle rules: expire non-current versions, abort incomplete multipart uploads, archive cold data.",
+          "example_fix": "aws s3api put-bucket-lifecycle-configuration --bucket sim-dev-test-dumps --lifecycle-configuration file://<lifecycle.json> # expire non-current versions, abort incomplete uploads"
+        }
+      ]
+    },
+    {
+      "name": "sim-finance-reports",
+      "region": "ap-south-1",
+      "score": 80,
+      "risk_tier": "medium",
+      "passed": 7,
+      "failed": 3,
+      "not_applicable": 0,
+      "findings": [
+        {
+          "check_id": "S3-01",
+          "severity": "critical",
+          "title": "Block Public Access fully enabled",
+          "status": "pass",
+          "why_it_matters": "Without all four Block Public Access switches, one bad policy or ACL can expose every object to the internet.",
+          "remediation": "Enable all four: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets (bucket level, and account level too).",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-02",
+          "severity": "critical",
+          "title": "Bucket policy is not public",
+          "status": "pass",
+          "why_it_matters": "A policy granting Principal '*' lets anyone on the internet read (or write) objects \u2014 the classic S3 data-leak cause.",
+          "remediation": "Remove public principals; grant access to specific IAM roles/users, or use CloudFront with Origin Access Control for public websites.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-03",
+          "severity": "high",
+          "title": "Bucket ACL grants no public access",
+          "status": "pass",
+          "why_it_matters": "Legacy ACLs granting AllUsers/AuthenticatedUsers quietly make objects public even when the policy looks private.",
+          "remediation": "Disable ACLs (Bucket Owner Enforced) and remove AllUsers/AuthenticatedUsers grants.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-04",
+          "severity": "high",
+          "title": "Default encryption enabled",
+          "status": "pass",
+          "why_it_matters": "Unencrypted objects rely only on access control; a leaked snapshot or misconfigured share exposes plaintext.",
+          "remediation": "Enable default encryption (SSE-KMS preferred, SSE-S3 minimum) so every new object is encrypted at rest.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-05",
+          "severity": "medium",
+          "title": "Encryption uses SSE-KMS (not only SSE-S3)",
+          "status": "fail",
+          "why_it_matters": "SSE-KMS gives you key policies, rotation and CloudTrail key-use auditing; SSE-S3 gives none of that control.",
+          "remediation": "Switch default encryption to SSE-KMS with a customer-managed key for sensitive buckets.",
+          "example_fix": "Console: sim-finance-reports \u2192 Properties \u2192 Default encryption \u2192 AWS KMS key (customer-managed <kms-key-id>), so key use is audited in CloudTrail."
+        },
+        {
+          "check_id": "S3-06",
+          "severity": "high",
+          "title": "Versioning enabled",
+          "status": "pass",
+          "why_it_matters": "Without versioning, an accidental delete or ransomware overwrite is permanent \u2014 there is no previous copy to restore.",
+          "remediation": "Enable bucket versioning, then add lifecycle rules to expire old versions so cost stays controlled.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-07",
+          "severity": "medium",
+          "title": "MFA Delete enabled (when versioning on)",
+          "status": "fail",
+          "why_it_matters": "Versioning alone does not stop an attacker with stolen keys deleting every version; MFA Delete adds a second factor.",
+          "remediation": "Enable MFA Delete (root user, CLI/API only) for buckets holding irreplaceable data.",
+          "example_fix": "Root user only, CLI/API: aws s3api put-bucket-versioning --bucket sim-finance-reports --versioning-configuration Status=Enabled,MFADelete=Enabled --mfa \"<mfa-serial> <code>\""
+        },
+        {
+          "check_id": "S3-08",
+          "severity": "medium",
+          "title": "Server access logging enabled",
+          "status": "fail",
+          "why_it_matters": "Without access logs you cannot answer 'who downloaded this, and when?' after an incident.",
+          "remediation": "Enable S3 server access logging to a separate, locked-down log bucket (or CloudTrail data events).",
+          "example_fix": "aws s3api put-bucket-logging --bucket sim-finance-reports --bucket-logging-status file://<logging.json>  # target: separate locked-down <log-bucket>"
+        },
+        {
+          "check_id": "S3-09",
+          "severity": "medium",
+          "title": "TLS-only bucket policy",
+          "status": "pass",
+          "why_it_matters": "Without an aws:SecureTransport deny, credentials and data can travel over plain HTTP if a client asks for it.",
+          "remediation": "Add a Deny statement for aws:SecureTransport=false so only HTTPS requests succeed.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-10",
+          "severity": "low",
+          "title": "Lifecycle policy configured",
+          "status": "pass",
+          "why_it_matters": "No lifecycle rules means old versions and incomplete uploads pile up forever, quietly raising cost and exposure.",
+          "remediation": "Add lifecycle rules: expire non-current versions, abort incomplete multipart uploads, archive cold data.",
+          "example_fix": ""
+        }
+      ]
+    },
+    {
+      "name": "sim-media-thumbnails",
+      "region": "us-east-1",
+      "score": 56,
+      "risk_tier": "critical",
+      "passed": 6,
+      "failed": 3,
+      "not_applicable": 1,
+      "findings": [
+        {
+          "check_id": "S3-01",
+          "severity": "critical",
+          "title": "Block Public Access fully enabled",
+          "status": "fail",
+          "why_it_matters": "Without all four Block Public Access switches, one bad policy or ACL can expose every object to the internet.",
+          "remediation": "Enable all four: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets (bucket level, and account level too).",
+          "example_fix": "aws s3api put-public-access-block --bucket sim-media-thumbnails --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+        },
+        {
+          "check_id": "S3-02",
+          "severity": "critical",
+          "title": "Bucket policy is not public",
+          "status": "fail",
+          "why_it_matters": "A policy granting Principal '*' lets anyone on the internet read (or write) objects \u2014 the classic S3 data-leak cause.",
+          "remediation": "Remove public principals; grant access to specific IAM roles/users, or use CloudFront with Origin Access Control for public websites.",
+          "example_fix": "Review the policy first (aws s3api get-bucket-policy --bucket sim-media-thumbnails), remove any Principal \"*\" Allow, then re-apply the corrected policy with put-bucket-policy --policy file://<policy.json> (or delete-bucket-policy if no policy is needed)."
+        },
+        {
+          "check_id": "S3-03",
+          "severity": "high",
+          "title": "Bucket ACL grants no public access",
+          "status": "pass",
+          "why_it_matters": "Legacy ACLs granting AllUsers/AuthenticatedUsers quietly make objects public even when the policy looks private.",
+          "remediation": "Disable ACLs (Bucket Owner Enforced) and remove AllUsers/AuthenticatedUsers grants.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-04",
+          "severity": "high",
+          "title": "Default encryption enabled",
+          "status": "pass",
+          "why_it_matters": "Unencrypted objects rely only on access control; a leaked snapshot or misconfigured share exposes plaintext.",
+          "remediation": "Enable default encryption (SSE-KMS preferred, SSE-S3 minimum) so every new object is encrypted at rest.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-05",
+          "severity": "medium",
+          "title": "Encryption uses SSE-KMS (not only SSE-S3)",
+          "status": "fail",
+          "why_it_matters": "SSE-KMS gives you key policies, rotation and CloudTrail key-use auditing; SSE-S3 gives none of that control.",
+          "remediation": "Switch default encryption to SSE-KMS with a customer-managed key for sensitive buckets.",
+          "example_fix": "Console: sim-media-thumbnails \u2192 Properties \u2192 Default encryption \u2192 AWS KMS key (customer-managed <kms-key-id>), so key use is audited in CloudTrail."
+        },
+        {
+          "check_id": "S3-06",
+          "severity": "high",
+          "title": "Versioning enabled",
+          "status": "pass",
+          "why_it_matters": "Without versioning, an accidental delete or ransomware overwrite is permanent \u2014 there is no previous copy to restore.",
+          "remediation": "Enable bucket versioning, then add lifecycle rules to expire old versions so cost stays controlled.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-07",
+          "severity": "medium",
+          "title": "MFA Delete enabled (when versioning on)",
+          "status": "na",
+          "why_it_matters": "Versioning alone does not stop an attacker with stolen keys deleting every version; MFA Delete adds a second factor.",
+          "remediation": "Enable MFA Delete (root user, CLI/API only) for buckets holding irreplaceable data.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-08",
+          "severity": "medium",
+          "title": "Server access logging enabled",
+          "status": "pass",
+          "why_it_matters": "Without access logs you cannot answer 'who downloaded this, and when?' after an incident.",
+          "remediation": "Enable S3 server access logging to a separate, locked-down log bucket (or CloudTrail data events).",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-09",
+          "severity": "medium",
+          "title": "TLS-only bucket policy",
+          "status": "pass",
+          "why_it_matters": "Without an aws:SecureTransport deny, credentials and data can travel over plain HTTP if a client asks for it.",
+          "remediation": "Add a Deny statement for aws:SecureTransport=false so only HTTPS requests succeed.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-10",
+          "severity": "low",
+          "title": "Lifecycle policy configured",
+          "status": "pass",
+          "why_it_matters": "No lifecycle rules means old versions and incomplete uploads pile up forever, quietly raising cost and exposure.",
+          "remediation": "Add lifecycle rules: expire non-current versions, abort incomplete multipart uploads, archive cold data.",
+          "example_fix": ""
+        }
+      ]
+    },
+    {
+      "name": "sim-legacy-archive-2019",
+      "region": "eu-central-1",
+      "score": 31,
+      "risk_tier": "critical",
+      "passed": 2,
+      "failed": 7,
+      "not_applicable": 1,
+      "findings": [
+        {
+          "check_id": "S3-01",
+          "severity": "critical",
+          "title": "Block Public Access fully enabled",
+          "status": "fail",
+          "why_it_matters": "Without all four Block Public Access switches, one bad policy or ACL can expose every object to the internet.",
+          "remediation": "Enable all four: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets (bucket level, and account level too).",
+          "example_fix": "aws s3api put-public-access-block --bucket sim-legacy-archive-2019 --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+        },
+        {
+          "check_id": "S3-02",
+          "severity": "critical",
+          "title": "Bucket policy is not public",
+          "status": "pass",
+          "why_it_matters": "A policy granting Principal '*' lets anyone on the internet read (or write) objects \u2014 the classic S3 data-leak cause.",
+          "remediation": "Remove public principals; grant access to specific IAM roles/users, or use CloudFront with Origin Access Control for public websites.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-03",
+          "severity": "high",
+          "title": "Bucket ACL grants no public access",
+          "status": "fail",
+          "why_it_matters": "Legacy ACLs granting AllUsers/AuthenticatedUsers quietly make objects public even when the policy looks private.",
+          "remediation": "Disable ACLs (Bucket Owner Enforced) and remove AllUsers/AuthenticatedUsers grants.",
+          "example_fix": "aws s3api put-bucket-ownership-controls --bucket sim-legacy-archive-2019 --ownership-controls Rules=[{ObjectOwnership=BucketOwnerEnforced}] # disables ACLs; then remove AllUsers/AuthenticatedUsers grants"
+        },
+        {
+          "check_id": "S3-04",
+          "severity": "high",
+          "title": "Default encryption enabled",
+          "status": "fail",
+          "why_it_matters": "Unencrypted objects rely only on access control; a leaked snapshot or misconfigured share exposes plaintext.",
+          "remediation": "Enable default encryption (SSE-KMS preferred, SSE-S3 minimum) so every new object is encrypted at rest.",
+          "example_fix": "Console: sim-legacy-archive-2019 \u2192 Properties \u2192 Default encryption \u2192 Enable (SSE-KMS), or aws s3api put-bucket-encryption --bucket sim-legacy-archive-2019 --server-side-encryption-configuration file://<encryption.json>"
+        },
+        {
+          "check_id": "S3-05",
+          "severity": "medium",
+          "title": "Encryption uses SSE-KMS (not only SSE-S3)",
+          "status": "na",
+          "why_it_matters": "SSE-KMS gives you key policies, rotation and CloudTrail key-use auditing; SSE-S3 gives none of that control.",
+          "remediation": "Switch default encryption to SSE-KMS with a customer-managed key for sensitive buckets.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-06",
+          "severity": "high",
+          "title": "Versioning enabled",
+          "status": "pass",
+          "why_it_matters": "Without versioning, an accidental delete or ransomware overwrite is permanent \u2014 there is no previous copy to restore.",
+          "remediation": "Enable bucket versioning, then add lifecycle rules to expire old versions so cost stays controlled.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-07",
+          "severity": "medium",
+          "title": "MFA Delete enabled (when versioning on)",
+          "status": "fail",
+          "why_it_matters": "Versioning alone does not stop an attacker with stolen keys deleting every version; MFA Delete adds a second factor.",
+          "remediation": "Enable MFA Delete (root user, CLI/API only) for buckets holding irreplaceable data.",
+          "example_fix": "Root user only, CLI/API: aws s3api put-bucket-versioning --bucket sim-legacy-archive-2019 --versioning-configuration Status=Enabled,MFADelete=Enabled --mfa \"<mfa-serial> <code>\""
+        },
+        {
+          "check_id": "S3-08",
+          "severity": "medium",
+          "title": "Server access logging enabled",
+          "status": "fail",
+          "why_it_matters": "Without access logs you cannot answer 'who downloaded this, and when?' after an incident.",
+          "remediation": "Enable S3 server access logging to a separate, locked-down log bucket (or CloudTrail data events).",
+          "example_fix": "aws s3api put-bucket-logging --bucket sim-legacy-archive-2019 --bucket-logging-status file://<logging.json>  # target: separate locked-down <log-bucket>"
+        },
+        {
+          "check_id": "S3-09",
+          "severity": "medium",
+          "title": "TLS-only bucket policy",
+          "status": "fail",
+          "why_it_matters": "Without an aws:SecureTransport deny, credentials and data can travel over plain HTTP if a client asks for it.",
+          "remediation": "Add a Deny statement for aws:SecureTransport=false so only HTTPS requests succeed.",
+          "example_fix": "Add a Deny statement with Condition Bool aws:SecureTransport=false to the bucket policy, then aws s3api put-bucket-policy --bucket sim-legacy-archive-2019 --policy file://<policy.json>"
+        },
+        {
+          "check_id": "S3-10",
+          "severity": "low",
+          "title": "Lifecycle policy configured",
+          "status": "fail",
+          "why_it_matters": "No lifecycle rules means old versions and incomplete uploads pile up forever, quietly raising cost and exposure.",
+          "remediation": "Add lifecycle rules: expire non-current versions, abort incomplete multipart uploads, archive cold data.",
+          "example_fix": "aws s3api put-bucket-lifecycle-configuration --bucket sim-legacy-archive-2019 --lifecycle-configuration file://<lifecycle.json> # expire non-current versions, abort incomplete uploads"
+        }
+      ]
+    },
+    {
+      "name": "sim-ml-training-data",
+      "region": "ap-southeast-2",
+      "score": 97,
+      "risk_tier": "medium",
+      "passed": 9,
+      "failed": 1,
+      "not_applicable": 0,
+      "findings": [
+        {
+          "check_id": "S3-01",
+          "severity": "critical",
+          "title": "Block Public Access fully enabled",
+          "status": "pass",
+          "why_it_matters": "Without all four Block Public Access switches, one bad policy or ACL can expose every object to the internet.",
+          "remediation": "Enable all four: BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy, RestrictPublicBuckets (bucket level, and account level too).",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-02",
+          "severity": "critical",
+          "title": "Bucket policy is not public",
+          "status": "pass",
+          "why_it_matters": "A policy granting Principal '*' lets anyone on the internet read (or write) objects \u2014 the classic S3 data-leak cause.",
+          "remediation": "Remove public principals; grant access to specific IAM roles/users, or use CloudFront with Origin Access Control for public websites.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-03",
+          "severity": "high",
+          "title": "Bucket ACL grants no public access",
+          "status": "pass",
+          "why_it_matters": "Legacy ACLs granting AllUsers/AuthenticatedUsers quietly make objects public even when the policy looks private.",
+          "remediation": "Disable ACLs (Bucket Owner Enforced) and remove AllUsers/AuthenticatedUsers grants.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-04",
+          "severity": "high",
+          "title": "Default encryption enabled",
+          "status": "pass",
+          "why_it_matters": "Unencrypted objects rely only on access control; a leaked snapshot or misconfigured share exposes plaintext.",
+          "remediation": "Enable default encryption (SSE-KMS preferred, SSE-S3 minimum) so every new object is encrypted at rest.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-05",
+          "severity": "medium",
+          "title": "Encryption uses SSE-KMS (not only SSE-S3)",
+          "status": "pass",
+          "why_it_matters": "SSE-KMS gives you key policies, rotation and CloudTrail key-use auditing; SSE-S3 gives none of that control.",
+          "remediation": "Switch default encryption to SSE-KMS with a customer-managed key for sensitive buckets.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-06",
+          "severity": "high",
+          "title": "Versioning enabled",
+          "status": "pass",
+          "why_it_matters": "Without versioning, an accidental delete or ransomware overwrite is permanent \u2014 there is no previous copy to restore.",
+          "remediation": "Enable bucket versioning, then add lifecycle rules to expire old versions so cost stays controlled.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-07",
+          "severity": "medium",
+          "title": "MFA Delete enabled (when versioning on)",
+          "status": "pass",
+          "why_it_matters": "Versioning alone does not stop an attacker with stolen keys deleting every version; MFA Delete adds a second factor.",
+          "remediation": "Enable MFA Delete (root user, CLI/API only) for buckets holding irreplaceable data.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-08",
+          "severity": "medium",
+          "title": "Server access logging enabled",
+          "status": "pass",
+          "why_it_matters": "Without access logs you cannot answer 'who downloaded this, and when?' after an incident.",
+          "remediation": "Enable S3 server access logging to a separate, locked-down log bucket (or CloudTrail data events).",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-09",
+          "severity": "medium",
+          "title": "TLS-only bucket policy",
+          "status": "pass",
+          "why_it_matters": "Without an aws:SecureTransport deny, credentials and data can travel over plain HTTP if a client asks for it.",
+          "remediation": "Add a Deny statement for aws:SecureTransport=false so only HTTPS requests succeed.",
+          "example_fix": ""
+        },
+        {
+          "check_id": "S3-10",
+          "severity": "low",
+          "title": "Lifecycle policy configured",
+          "status": "fail",
+          "why_it_matters": "No lifecycle rules means old versions and incomplete uploads pile up forever, quietly raising cost and exposure.",
+          "remediation": "Add lifecycle rules: expire non-current versions, abort incomplete multipart uploads, archive cold data.",
+          "example_fix": "aws s3api put-bucket-lifecycle-configuration --bucket sim-ml-training-data --lifecycle-configuration file://<lifecycle.json> # expire non-current versions, abort incomplete uploads"
+        }
+      ]
+    }
+  ]
+}
