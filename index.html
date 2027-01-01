@@ -1,0 +1,263 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S3 Exposure Auditor Dashboard · s3-exposure-auditor</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,-apple-system,sans-serif;background:#070b14;color:#e8eefc;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(760px 400px at 88% -5%,#3b82f633,transparent),radial-gradient(640px 360px at 0% 110%,#22c55e24,transparent);pointer-events:none}
+.layout{display:grid;grid-template-columns:212px 1fr;min-height:100vh;position:relative}
+nav{background:#0a101f;border-right:1px solid #1c2942;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{font-size:17px;font-weight:800;letter-spacing:-.02em;padding:2px 10px 4px}.logo span{color:#3b82f6}
+.tag{font-size:11px;color:#8fa3c4;padding:0 10px 16px;line-height:1.5}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;color:#8fa3c4;font:600 13.5px Inter,system-ui;padding:10px;border-radius:10px;cursor:pointer}
+nav button:hover{color:#e8eefc;background:#0d1424}
+nav button.active{color:#fff;background:#132242;border-color:#24406e}
+.sim{margin-top:auto;border:1px solid #7c5a12;background:#2a2008;color:#fbbf24;border-radius:10px;padding:10px;font-size:11px;line-height:1.55}
+main{padding:16px 26px 24px;max-width:1280px;width:100%;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+h1{font-size:26px;letter-spacing:-.02em}h1 span{color:#3b82f6}.sub{color:#8fa3c4;font-size:13px;margin-top:3px}
+.pill{white-space:nowrap;border:1px solid #1c2942;background:#0d1424;padding:8px 13px;border-radius:999px;font-size:12px;color:#8fa3c4}.pill b{color:#f59e0b}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;gap:12px}.r1{grid-template-columns:250px repeat(4,1fr)}.r2{grid-template-columns:1.25fr 1fr}.r3{grid-template-columns:1fr 1fr 1fr}
+.card{background:#0d1424;border:1px solid #1c2942;border-radius:14px;padding:15px 17px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h3{font-size:12px;letter-spacing:.04em;color:#8fa3c4;margin-bottom:11px;font-weight:700;text-transform:uppercase}.card h3 b{color:#3b82f6}
+.cap{font-size:11.5px;color:#8fa3c4;line-height:1.55;margin-top:11px;border-top:1px dashed #1c2942;padding-top:9px}.cap b{color:#fbbf24}
+.gauge{display:flex;align-items:center;gap:13px}.gauge p{font-size:11.5px;color:#8fa3c4;line-height:1.5}.gauge p b{color:#f59e0b;font-size:13px}
+.kpi .icon{font-size:17px}.kpi .num{font-size:30px;font-weight:800;margin:3px 0 1px}.kpi .lbl{font-size:12px;color:#8fa3c4}.kpi .delta{font-size:11px;margin-top:4px;line-height:1.35}
+.up{color:#22c55e}.warn{color:#f59e0b}.bad{color:#ef4444}
+.barRow{display:grid;grid-template-columns:118px 1fr 30px;align-items:center;gap:9px;font-size:11.5px;margin:8px 0}
+.track{height:13px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px}
+.progRow{display:grid;grid-template-columns:150px 1fr 42px;gap:9px;align-items:center;font-size:11.5px;margin:9px 0}
+.legend{display:flex;gap:15px;font-size:11px;color:#8fa3c4;margin-bottom:4px}.legend i{display:inline-block;width:18px;height:4px;border-radius:99px;vertical-align:middle;margin-right:5px}
+.pieWrap{display:flex;align-items:center;gap:16px}.leg{font-size:12px;color:#8fa3c4;margin:8px 0}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}.leg b{color:#e8eefc}
+.heat{display:grid;grid-template-columns:172px repeat(10,1fr);gap:4px;align-items:center}
+.hm{height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.hmHead{color:#8fa3c4;font-size:9.5px;text-align:center;line-height:1.25}.hmName{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th{color:#8fa3c4;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:7px 8px;border-bottom:1px solid #1c2942}
+td{padding:8px;border-bottom:1px solid #141f36;vertical-align:top}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:10.5px;font-weight:800}
+.bpass{background:#052e16;color:#4ade80}.bfail{background:#3b0a0a;color:#f87171}.bna{background:#1c2942;color:#8fa3c4}
+.sev-critical{color:#f87171}.sev-high{color:#fb923c}.sev-medium{color:#fbbf24}.sev-low{color:#93c5fd}
+.alert{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #141f36;font-size:12.5px;line-height:1.45}.alert:last-child{border:0}
+.dot{width:9px;height:9px;border-radius:99px;margin-top:5px;flex:none}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.node{background:#0a1428;border:1px solid #24406e;border-radius:12px;padding:13px 14px;flex:1;min-width:150px}
+.node .t{font-weight:800;font-size:13.5px;margin-bottom:5px}.node p{font-size:11.5px;color:#8fa3c4;line-height:1.55}
+.arrow{align-self:center;color:#3b82f6;font-size:19px;padding:0 7px;font-weight:800}
+.filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filters button{background:#0d1424;border:1px solid #1c2942;color:#8fa3c4;border-radius:99px;padding:6px 14px;font:600 12px Inter,system-ui;cursor:pointer}
+.filters button.active{background:#132242;color:#fff;border-color:#3b82f6}
+.btn{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:700 13px Inter,system-ui;cursor:pointer;margin-right:9px}
+.btn.ghost{background:#0d1424;border:1px solid #24406e;color:#93c5fd}
+pre{background:#070d1a;border:1px solid #1c2942;border-radius:10px;padding:13px;font-size:11.5px;line-height:1.6;overflow:auto;max-height:340px;color:#b9c9e6}
+.setRow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid #141f36;font-size:13px}
+.setRow p{color:#8fa3c4;font-size:11.5px;margin-top:3px;line-height:1.5;max-width:560px}
+select{background:#0a1428;color:#e8eefc;border:1px solid #24406e;border-radius:8px;padding:7px 10px;font:600 12.5px Inter,system-ui}
+.tgl{width:46px;height:25px;border-radius:99px;background:#1c2942;border:0;cursor:pointer;position:relative;flex:none}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:99px;background:#8fa3c4;transition:.15s}
+.tgl.on{background:#2563eb}.tgl.on::after{left:24px;background:#fff}
+.scoreCell{font-weight:800}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap}.r1,.r2,.r3{grid-template-columns:1fr}}
+</style></head><body>
+<div class="layout">
+<nav>
+ <div class="logo">🪣 S3 Exposure <span>Auditor</span></div>
+ <div class="tag">Read-only checks for risky bucket settings · Project 02 · Cloud Security Portfolio</div>
+ <button data-view="overview" class="active">🏠 Overview</button>
+ <button data-view="charts">📊 Charts</button>
+ <button data-view="architecture">🗺️ Architecture</button>
+ <button data-view="findings">🔎 Findings</button>
+ <button data-view="reports">📄 Reports</button>
+ <button data-view="settings">⚙️ Settings</button>
+ <div class="sim">⚠️ <b>SIMULATED DATA</b><br>8 sample buckets, no real AWS account, keys or account IDs. Live mode audits your own account only, read-only.</div>
+</nav>
+<main>
+<header><div><h1 id="viewTitle">Overview <span>· exposure at a glance</span></h1>
+<div class="sub">10 checks per bucket · weighted score · severity + fix for every finding</div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><div class="pill">New in v1.9.0: Bucket fix priority</div><div class="pill">Sample score <b>64/100</b> · 46 pass · 29 fail</div></div></header>
+
+<!-- OVERVIEW -->
+<section class="view on" id="view-overview">
+ <div class="grid r1">
+  <div class="card gauge"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="#1c2942" stroke-width="11"/><circle cx="52" cy="52" r="44" fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="99" transform="rotate(-90 52 52)"/><text x="52" y="50" text-anchor="middle" fill="#fff" font-size="27" font-weight="800">64</text><text x="52" y="68" text-anchor="middle" fill="#8fa3c4" font-size="11">/ 100</text></svg>
+   <p><b>Needs work</b><br>Good buckets exist, but 3 are badly exposed. Fix criticals first.</p></div>
+  <div class="card kpi"><div class="icon">🪣</div><div class="num">8</div><div class="lbl">Buckets audited</div><div class="delta warn">4 regions · simulated</div></div>
+  <div class="card kpi"><div class="icon">🚨</div><div class="num bad">6</div><div class="lbl">Critical failures</div><div class="delta bad">Public access / policy risks</div></div>
+  <div class="card kpi"><div class="icon">✅</div><div class="num up">46</div><div class="lbl">Checks passed</div><div class="delta up">of 75 scored checks</div></div>
+  <div class="card kpi"><div class="icon">❌</div><div class="num warn">29</div><div class="lbl">Checks failed</div><div class="delta warn">each with a written fix</div></div>
+ </div>
+ <div class="grid r2" style="margin-top:12px">
+  <div class="card"><h3>🌡️ Bucket × check <b>heat map</b></h3><div class="heat" id="heat"></div>
+   <div class="cap">💡 <b>What this means:</b> each row is one bucket, each column one safety check. Green = safe, red = risky. The two red-heavy rows at the bottom are where a leak would most likely start.</div></div>
+  <div class="card"><h3>🔔 Latest <b>alerts</b></h3><div id="alerts"></div>
+   <div class="cap">💡 <b>What this means:</b> alerts are ordered worst-first, so you always fix the thing most likely to cause a public data leak before polishing minor settings.</div></div>
+ </div>
+ <div class="grid r2" style="margin-top:12px">
+  <div class="card"><h3>🪣 Bucket <b>scores</b></h3><div id="bucketBars"></div>
+   <div class="cap">💡 <b>What this means:</b> one perfect bucket (100) proves the target setup is achievable — copy its settings to the red buckets instead of inventing new ones.</div></div>
+  <div class="card"><h3>🛡️ Control <b>coverage</b></h3><div id="coverage"></div>
+   <div class="cap">💡 <b>What this means:</b> encryption is mostly on, but logging and TLS-only policies lag — you would struggle to prove who accessed data after an incident.</div></div>
+ </div>
+</section>
+
+<!-- CHARTS -->
+<section class="view" id="view-charts">
+ <div class="grid r3">
+  <div class="card"><h3>📊 Failures by <b>severity</b> (bar)</h3><div id="sevBars"></div>
+   <div class="cap">💡 <b>What this means:</b> 6 critical failures is the headline — those are the public-exposure risks. Mediums are numerous but far less dangerous.</div></div>
+  <div class="card"><h3>🍩 Result <b>split</b> (donut)</h3><div class="pieWrap">
+   <svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="52" fill="none" stroke="#ef4444" stroke-width="20"/><circle cx="66" cy="66" r="52" fill="none" stroke="#22c55e" stroke-width="20" stroke-dasharray="200 327" transform="rotate(-90 66 66)"/><text x="66" y="63" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">61%</text><text x="66" y="81" text-anchor="middle" fill="#8fa3c4" font-size="10.5">pass rate</text></svg>
+   <div><div class="leg"><i style="background:#22c55e"></i>Passed <b>46</b></div><div class="leg"><i style="background:#ef4444"></i>Failed <b>29</b></div><div class="leg"><i style="background:#475569"></i>N/A <b>5</b></div></div></div>
+   <div class="cap">💡 <b>What this means:</b> about 3 in 5 checks pass. N/A means a check could not apply (e.g. MFA Delete without versioning), not that it passed.</div></div>
+  <div class="card"><h3>📈 Score trend <b>(simulated weeks)</b></h3>
+   <div class="legend"><span><i style="background:#3b82f6"></i>Score</span><span><i style="background:#22c55e"></i>Target 90</span></div>
+   <svg viewBox="0 0 320 150" width="100%"><line x1="8" y1="30" x2="312" y2="30" stroke="#22c55e" stroke-dasharray="5 5"/><polyline points="8,128 58,118 108,122 158,102 208,92 258,80 312,64" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/><g fill="#3b82f6"><circle cx="8" cy="128" r="4"/><circle cx="108" cy="122" r="4"/><circle cx="208" cy="92" r="4"/><circle cx="312" cy="64" r="4"/></g><text x="312" y="52" text-anchor="end" fill="#93c5fd" font-size="12" font-weight="700">64 now</text><text x="8" y="146" fill="#8fa3c4" font-size="10">W1</text><text x="298" y="146" fill="#8fa3c4" font-size="10">W7</text></svg>
+   <div class="cap">💡 <b>What this means:</b> steady simulated improvement, still below the 90 target. Trend data is illustrative, not from a real account.</div></div>
+ </div>
+ <div class="grid r2" style="margin-top:12px">
+  <div class="card"><h3>❌ Failures per <b>check</b></h3><div id="checkBars"></div>
+   <div class="cap">💡 <b>What this means:</b> logging, TLS-only and lifecycle fail most often — cheap fixes that close audit and cost gaps across every bucket at once.</div></div>
+  <div class="card"><h3>🎯 Remediation <b>progress</b></h3><div id="remed"></div>
+   <div class="cap">💡 <b>What this means:</b> progress bars show how much of each severity tier is already passing — criticals must reach 100% before anything else matters.</div></div>
+ </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="view" id="view-architecture">
+ <div class="card"><h3>🗺️ How the auditor <b>flows</b></h3>
+  <div class="flow">
+   <div class="node"><div class="t">🪣 Bucket settings</div><p>Simulated JSON by default, or read-only boto3 <i>Get*</i> calls on your own account with <b>--live</b>.</p></div><div class="arrow">→</div>
+   <div class="node"><div class="t">🔎 10 checks</div><p>Public Access Block, policy, ACL, encryption, KMS, versioning, MFA Delete, logging, TLS-only, lifecycle.</p></div><div class="arrow">→</div>
+   <div class="node"><div class="t">⚖️ Weighted score</div><p>Critical = 10, high = 7, medium = 4, low = 2. N/A checks are excluded, never counted as passes.</p></div><div class="arrow">→</div>
+   <div class="node"><div class="t">📄 Reports + CI gate</div><p>JSON + Markdown with severity and fix per finding. <b>--strict / --fail-on</b> exit codes for pipelines.</p></div>
+  </div>
+  <div class="cap">💡 <b>What this means:</b> data only flows one way and nothing is ever written back to AWS — the tool can observe a bucket, never change or delete it.</div></div>
+ <div class="grid r3" style="margin-top:12px">
+  <div class="card"><h3>🔐 Trust <b>boundary</b></h3><p style="font-size:12.5px;line-height:1.65;color:#b9c9e6">Credentials stay in your AWS profile/environment — never in this repo. Input files containing key-shaped secrets are refused.</p>
+   <div class="cap">💡 <b>What this means:</b> even if this dashboard is shared publicly, there is nothing secret in it to steal.</div></div>
+  <div class="card"><h3>🧱 Read-only <b>by design</b></h3><p style="font-size:12.5px;line-height:1.65;color:#b9c9e6">Live mode calls only List/Get APIs. Suggested IAM policy: <b>AmazonS3ReadOnlyAccess</b> scoped to your learning account.</p>
+   <div class="cap">💡 <b>What this means:</b> the worst a bug here can do is misread a setting — it cannot expose or delete your data.</div></div>
+  <div class="card"><h3>⚠️ Known <b>limits</b></h3><p style="font-size:12.5px;line-height:1.65;color:#b9c9e6">Policy parsing is a conservative heuristic; object-level ACLs, access points and account-level Block Public Access are out of scope in v1.</p>
+   <div class="cap">💡 <b>What this means:</b> a clean score lowers risk a lot, but it is a learning tool — not a guarantee or an enterprise audit.</div></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>📋 The 10 <b>checks</b> at a glance</h3>
+  <div style="overflow:auto"><table id="checkTable"></table></div>
+  <div class="cap">💡 <b>What this means:</b> two critical checks guard the front door (public access), the rest stop quiet data loss, blind spots and runaway cost.</div></div>
+</section>
+
+<!-- FINDINGS -->
+<section class="view" id="view-findings">
+ <div class="card"><h3>🔎 Bucket <b>results</b> — PASS / FAIL per check</h3>
+  <div style="overflow:auto"><table id="bucketTable"></table></div>
+  <div class="cap">💡 <b>What this means:</b> read across a row to see one bucket's whole story; read down a column to find a weakness repeated everywhere.</div></div>
+ <div class="card" style="margin-top:12px"><h3>🚨 Failed <b>findings</b> (filter by severity)</h3>
+  <div class="filters" id="sevFilters">
+   <button data-sev="all" class="active">All</button><button data-sev="critical">Critical</button>
+   <button data-sev="high">High</button><button data-sev="medium">Medium</button><button data-sev="low">Low</button></div>
+  <div style="overflow:auto;max-height:420px"><table id="findTable"></table></div>
+  <div class="cap">💡 <b>What this means:</b> start with the Critical filter — six rows. Clearing those removes the realistic public-leak paths; the rest is hardening.</div></div>
+</section>
+
+<!-- REPORTS -->
+<section class="view" id="view-reports">
+ <div class="grid r2">
+  <div class="card"><h3>📄 Download <b>reports</b></h3>
+   <p style="font-size:12.5px;color:#b9c9e6;line-height:1.65;margin-bottom:14px">Same output the CLI writes to <b>reports/</b> — generated in your browser from the simulated data on this page.</p>
+   <button class="btn" id="dlJson">⬇ JSON report</button><button class="btn ghost" id="dlMd">⬇ Markdown report</button>
+   <div class="cap">💡 <b>What this means:</b> JSON feeds other tools and CI; Markdown is the human-readable version you paste into a ticket or portfolio.</div></div>
+  <div class="card"><h3>⌨️ Reproduce it <b>yourself</b></h3>
+   <pre>python3 src/auditor.py \
+  --json-out reports/sample-report.json \
+  --md-out reports/sample-report.md
+
+# CI gate: fail on criticals
+python3 src/auditor.py --fail-on critical
+
+# Your OWN account, read-only (needs boto3)
+python3 src/auditor.py --live --profile learning</pre>
+   <div class="cap">💡 <b>What this means:</b> simulated mode needs zero installs; live mode is opt-in and only ever reads your own account.</div></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>👀 Markdown <b>preview</b> (first lines)</h3><pre id="mdPreview"></pre>
+  <div class="cap">💡 <b>What this means:</b> every failed check ships with why it matters and the exact fix — a report you can act on, not just a score.</div></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="view" id="view-settings">
+ <div class="card"><h3>⚙️ Auditor <b>settings</b> (dashboard preview)</h3>
+  <div class="setRow"><div><b>Data source</b><p>Simulated sample buckets. Live mode is CLI-only (<b>--live</b>) so credentials never touch this page.</p></div>
+   <select id="srcSel"><option>Simulated (8 buckets)</option><option disabled>Live — use CLI --live</option></select></div>
+  <div class="setRow"><div><b>CI gate threshold</b><p>Matches <b>--fail-on</b>: the pipeline fails when a finding at or above this severity exists.</p></div>
+   <select id="gateSel"><option value="critical">critical</option><option value="high">high</option><option value="medium">medium</option><option value="low">low (strict)</option></select></div>
+  <div class="setRow"><div><b>Gate verdict for sample data</b><p id="gateVerdict"></p></div><span class="badge bfail" id="gateBadge">FAIL</span></div>
+  <div class="setRow"><div><b>Show N/A checks</b><p>N/A = check could not apply (e.g. MFA Delete without versioning). Hidden N/A never inflates the score.</p></div>
+   <button class="tgl on" id="naTgl" aria-label="toggle N/A"></button></div>
+  <div class="setRow" style="border:0"><div><b>Plain-English captions</b><p>The 💡 “what this means” line under every widget.</p></div>
+   <button class="tgl on" id="capTgl" aria-label="toggle captions"></button></div>
+  <div class="cap">💡 <b>What this means:</b> these controls preview the CLI flags safely — changing them here never touches a real bucket.</div></div>
+</section>
+</main></div>
+<script>
+const D={"score": 64, "passed": 46, "failed": 29, "by": {"critical": {"pass": 10, "fail": 6}, "high": {"pass": 18, "fail": 6}, "medium": {"pass": 14, "fail": 13}, "low": {"pass": 4, "fail": 4}}, "checks": [{"id": "S3-01", "sev": "critical", "title": "Block Public Access fully enabled"}, {"id": "S3-02", "sev": "critical", "title": "Bucket policy is not public"}, {"id": "S3-03", "sev": "high", "title": "Bucket ACL grants no public access"}, {"id": "S3-04", "sev": "high", "title": "Default encryption enabled"}, {"id": "S3-05", "sev": "medium", "title": "Encryption uses SSE-KMS (not only SSE-S3)"}, {"id": "S3-06", "sev": "high", "title": "Versioning enabled"}, {"id": "S3-07", "sev": "medium", "title": "MFA Delete enabled (when versioning on)"}, {"id": "S3-08", "sev": "medium", "title": "Server access logging enabled"}, {"id": "S3-09", "sev": "medium", "title": "TLS-only bucket policy"}, {"id": "S3-10", "sev": "low", "title": "Lifecycle policy configured"}], "buckets": [{"name": "sim-prod-customer-uploads", "region": "ap-south-1", "score": 100, "pass": 10, "fail": 0, "st": "PPPPPPPPPP"}, {"name": "sim-app-backups-2026", "region": "ap-south-1", "score": 93, "pass": 9, "fail": 1, "st": "PPPPPPFPPP"}, {"name": "sim-public-website-assets", "region": "us-east-1", "score": 13, "pass": 1, "fail": 8, "st": "FFFPFF-FFF"}, {"name": "sim-dev-test-dumps", "region": "eu-west-1", "score": 33, "pass": 2, "fail": 6, "st": "FPPF-F-FFF"}, {"name": "sim-finance-reports", "region": "ap-south-1", "score": 80, "pass": 7, "fail": 3, "st": "PPPPFPFFPP"}, {"name": "sim-media-thumbnails", "region": "us-east-1", "score": 56, "pass": 6, "fail": 3, "st": "FFPPFP-PPP"}, {"name": "sim-legacy-archive-2019", "region": "eu-central-1", "score": 31, "pass": 2, "fail": 7, "st": "FPFF-PFFFF"}, {"name": "sim-ml-training-data", "region": "ap-southeast-2", "score": 97, "pass": 9, "fail": 1, "st": "PPPPPPPPPF"}]};
+const $=id=>document.getElementById(id);
+const sevColor={critical:"#ef4444",high:"#f97316",medium:"#eab308",low:"#3b82f6"};
+const scoreColor=s=>s>=90?"#22c55e":s>=70?"#eab308":s>=45?"#f97316":"#ef4444";
+/* heat map */
+let heat='<div></div>'+D.checks.map(c=>`<div class="hmHead">${c.id.replace("S3-","")}<br>${c.sev[0].toUpperCase()}</div>`).join("");
+D.buckets.forEach(b=>{heat+=`<div class="hmName" title="${b.name}">${b.name.replace("sim-","")}</div>`+
+ [...b.st].map((s,i)=>`<div class="hm" title="${b.name} · ${D.checks[i].id} ${D.checks[i].title}" style="background:${s==="P"?"#16a34a":s==="F"?"#dc2626":"#334155"}">${s==="P"?"✓":s==="F"?"✗":"–"}</div>`).join("")});
+$("heat").innerHTML=heat;
+/* alerts worst-first */
+const fails=[];
+D.buckets.forEach(b=>[...b.st].forEach((s,i)=>{if(s==="F")fails.push({bucket:b.name,...D.checks[i]})}));
+const order={critical:0,high:1,medium:2,low:3};
+fails.sort((a,b)=>order[a.sev]-order[b.sev]);
+$("alerts").innerHTML=fails.slice(0,6).map(f=>`<div class="alert"><span class="dot" style="background:${sevColor[f.sev]}"></span><div><b class="sev-${f.sev}">${f.sev.toUpperCase()}</b> · ${f.id} ${f.title}<br><span style="color:#8fa3c4">${f.bucket}</span></div></div>`).join("");
+/* bucket bars + coverage */
+$("bucketBars").innerHTML=[...D.buckets].sort((a,b)=>b.score-a.score).map(b=>
+ `<div class="barRow"><span title="${b.name}">${b.name.replace("sim-","")}</span><div class="track"><div class="fill" style="width:${b.score}%;background:${scoreColor(b.score)}"></div></div><b>${b.score}</b></div>`).join("");
+const cov=[["Public access blocked",3,8],["Encryption on",6,8],["Versioning on",5,8],["Logging on",3,8],["TLS-only policy",4,8]];
+$("coverage").innerHTML=cov.map(([t,n,d])=>`<div class="progRow"><span>${t}</span><div class="track"><div class="fill" style="width:${n/d*100}%;background:#3b82f6"></div></div><b>${n}/${d}</b></div>`).join("");
+/* charts */
+$("sevBars").innerHTML=Object.entries(D.by).map(([sev,v])=>
+ `<div class="barRow"><span class="sev-${sev}" style="font-weight:700;text-transform:capitalize">${sev}</span><div class="track"><div class="fill" style="width:${v.fail/(v.pass+v.fail)*100}%;background:${sevColor[sev]}"></div></div><b>${v.fail}</b></div>`).join("");
+const perCheck=D.checks.map((c,i)=>({...c,fail:D.buckets.filter(b=>b.st[i]==="F").length}));
+$("checkBars").innerHTML=[...perCheck].sort((a,b)=>b.fail-a.fail).map(c=>
+ `<div class="barRow"><span title="${c.title}">${c.id} ${c.title.split(" ").slice(0,2).join(" ")}</span><div class="track"><div class="fill" style="width:${c.fail/8*100}%;background:${sevColor[c.sev]}"></div></div><b>${c.fail}</b></div>`).join("");
+$("remed").innerHTML=Object.entries(D.by).map(([sev,v])=>{const p=Math.round(v.pass/(v.pass+v.fail)*100);
+ return `<div class="progRow"><span style="text-transform:capitalize">${sev} passing</span><div class="track"><div class="fill" style="width:${p}%;background:${sevColor[sev]}"></div></div><b>${p}%</b></div>`}).join("");
+$("checkTable").innerHTML="<tr><th>Check</th><th>Severity</th><th>What it verifies</th><th>Failures in sample</th></tr>"+
+ D.checks.map((c,i)=>`<tr><td><b>${c.id}</b></td><td><b class="sev-${c.sev}">${c.sev}</b></td><td>${c.title}</td><td>${D.buckets.filter(b=>b.st[i]==="F").length} / 8 buckets</td></tr>`).join("");
+/* findings tables */
+$("bucketTable").innerHTML="<tr><th>Bucket</th><th>Region</th><th>Score</th>"+D.checks.map(c=>`<th title="${c.title}">${c.id}</th>`).join("")+"</tr>"+
+ D.buckets.map(b=>`<tr><td><b>${b.name}</b></td><td>${b.region}</td><td class="scoreCell" style="color:${scoreColor(b.score)}">${b.score}</td>`+
+ [...b.st].map(s=>`<td><span class="badge ${s==="P"?"bpass":s==="F"?"bfail":"bna"}">${s==="P"?"PASS":s==="F"?"FAIL":"N/A"}</span></td>`).join("")+"</tr>").join("");
+function renderFails(sev){
+ $("findTable").innerHTML="<tr><th>Severity</th><th>Check</th><th>Bucket</th><th>Finding</th></tr>"+
+ fails.filter(f=>sev==="all"||f.sev===sev).map(f=>`<tr><td><b class="sev-${f.sev}">${f.sev}</b></td><td>${f.id}</td><td>${f.bucket}</td><td>${f.title}</td></tr>`).join("");
+}
+renderFails("all");
+$("sevFilters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#sevFilters button").forEach(x=>x.classList.toggle("active",x===b));renderFails(b.dataset.sev)});
+/* reports */
+const md="# 🪣 S3 Exposure Auditor — Report\n\n- **Data:** SIMULATED data — not a real AWS account\n- **Score:** 64/100 (46 passed · 29 failed · 8 buckets · 75 checks)\n\n## Worst buckets\n\n- `sim-public-website-assets` — 13/100\n- `sim-legacy-archive-2019` — 31/100\n- `sim-dev-test-dumps` — 33/100\n\n## Fix first (critical)\n\n"+fails.filter(f=>f.sev==="critical").map(f=>`- **${f.id}** ${f.title} — \`${f.bucket}\``).join("\n")+"\n";
+$("mdPreview").textContent=md;
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$("dlJson").onclick=()=>dl("s3-audit-report.json",JSON.stringify({tool:"s3-exposure-auditor",simulated:true,score:D.score,passed:D.passed,failed:D.failed,buckets:D.buckets,failed_findings:fails},null,2),"application/json");
+$("dlMd").onclick=()=>dl("s3-audit-report.md",md,"text/markdown");
+/* settings */
+function gate(){const t=$("gateSel").value;const n=fails.filter(f=>order[f.sev]<=order[t]).length;
+ $("gateVerdict").textContent=n?`${n} finding(s) at/above "${t}" — CI would exit 1 and block the merge.`:`No findings at/above "${t}" — CI would pass.`;
+ const b=$("gateBadge");b.textContent=n?"FAIL · exit 1":"PASS · exit 0";b.className="badge "+(n?"bfail":"bpass")}
+$("gateSel").onchange=gate;gate();
+$("capTgl").onclick=e=>{e.target.classList.toggle("on");const on=e.target.classList.contains("on");
+ document.querySelectorAll(".cap").forEach(c=>c.style.display=on?"":"none")};
+$("naTgl").onclick=e=>{e.target.classList.toggle("on");const on=e.target.classList.contains("on");
+ document.querySelectorAll(".bna").forEach(c=>c.style.visibility=on?"":"hidden")};
+/* menu navigation */
+const titles={overview:"Overview <span>· exposure at a glance</span>",charts:"Charts <span>· severity & trends</span>",architecture:"Architecture <span>· read-only by design</span>",findings:"Findings <span>· every PASS / FAIL</span>",reports:"Reports <span>· JSON + Markdown</span>",settings:"Settings <span>· gates & display</span>"};
+function show(v){if(!titles[v])v="overview";
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="view-"+v));
+ $("viewTitle").innerHTML=titles[v];location.hash=v}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
+show(location.hash.replace("#","")||"overview");
+</script></body></html>
